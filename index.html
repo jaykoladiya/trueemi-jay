@@ -218,7 +218,7 @@ select{cursor:pointer;padding-right:32px}
       </div>
       <div class="inp-wrap has-pfx">
         <span class="pfx">&#8377;</span>
-        <input type="number" id="mrp" placeholder="31490" min="0">
+        <input type="number" id="mrp" placeholder="Enter product MRP" min="0">
       </div>
     </div>
 
@@ -228,18 +228,20 @@ select{cursor:pointer;padding-right:32px}
       </div>
       <div class="inp-wrap has-pfx">
         <span class="pfx">&#8377;</span>
-        <input type="number" id="discount" placeholder="3590" min="0">
+        <input type="number" id="discount" placeholder="Enter discount amount" min="0">
       </div>
     </div>
 
     <div class="field">
-      <div class="lbl">EMI Price (auto = MRP &#8722; Discount)
-        <button class="tip">?<span class="tip-pop">The actual loan principal. Auto-calculated as MRP minus discount. Override if you know the exact amount.</span></button>
+      <div class="lbl">EMI Price (MRP &#8722; Discount) &nbsp;<span style="font-family:var(--f-m);font-size:.65rem;color:var(--green);background:var(--green-bg);padding:2px 7px;border-radius:4px;letter-spacing:.03em">AUTO</span>
+        <button class="tip">?<span class="tip-pop">Auto-calculated as MRP minus discount. This is the actual loan principal on which interest and GST is calculated.</span></button>
       </div>
       <div class="inp-wrap has-pfx">
         <span class="pfx">&#8377;</span>
-        <input type="number" id="emiPrice" placeholder="Auto (27900)" min="0">
+        <input type="number" id="emiPrice" placeholder="Will auto-fill once you enter MRP and Discount" min="0" readonly
+          style="color:var(--green);font-weight:600;cursor:default;opacity:1">
       </div>
+      <div id="emiFormula" style="display:none;font-size:.72rem;color:var(--text3);margin-top:5px;font-family:var(--f-m)"></div>
     </div>
 
     <div class="lbl">How is the interest structured?</div>
@@ -258,9 +260,10 @@ select{cursor:pointer;padding-right:32px}
       </div>
       <div class="sel-wrap">
         <select id="tenure">
+          <option value="" disabled selected>Select EMI tenure</option>
           <option value="3">3 months</option>
           <option value="6">6 months</option>
-          <option value="9" selected>9 months</option>
+          <option value="9">9 months</option>
           <option value="12">12 months</option>
           <option value="18">18 months</option>
           <option value="24">24 months</option>
@@ -274,7 +277,7 @@ select{cursor:pointer;padding-right:32px}
         <button class="tip">?<span class="tip-pop">The bank's flat interest rate per year. Leave blank to reverse-engineer it from your discount.</span></button>
       </div>
       <div class="inp-wrap has-sfx">
-        <input type="number" id="rate" placeholder="17" min="0" max="60" step="0.1">
+        <input type="number" id="rate" placeholder="Leave blank to auto-estimate" min="0" max="60" step="0.1">
         <span class="sfx">%</span>
       </div>
       <div class="callout" id="rateCallout">
@@ -289,7 +292,7 @@ select{cursor:pointer;padding-right:32px}
       </div>
       <div class="inp-wrap has-pfx">
         <span class="pfx">&#8377;</span>
-        <input type="number" id="procFee" placeholder="299" min="0" value="299">
+        <input type="number" id="procFee" placeholder="Enter processing fee" min="0" value="">
       </div>
     </div>
 
@@ -441,7 +444,7 @@ togs.forEach(function(tog) {
 // ============================================================
 // LIVE INPUTS
 // ============================================================
-['mrp','discount','emiPrice','tenure','rate','procFee','gst'].forEach(function(id) {
+['mrp','discount','tenure','rate','procFee','gst'].forEach(function(id) {
   document.getElementById(id).addEventListener('input', calc);
 });
 
@@ -493,29 +496,37 @@ function animVal(id, txt) {
 //   YOU pay everything including interest principal
 // ============================================================
 function calc() {
-  var mrpRaw     = parseFloat(document.getElementById('mrp').value);
-  var disRaw     = parseFloat(document.getElementById('discount').value) || 0;
-  var emiPriceIn = parseFloat(document.getElementById('emiPrice').value);
-  var tenure     = parseInt(document.getElementById('tenure').value) || 9;
-  var rateIn     = parseFloat(document.getElementById('rate').value);
-  var procFee    = parseFloat(document.getElementById('procFee').value) || 0;
-  var gstRate    = parseFloat(document.getElementById('gst').value) || 18;
+  var mrpRaw  = parseFloat(document.getElementById('mrp').value);
+  var disRaw  = parseFloat(document.getElementById('discount').value) || 0;
+  var tenure  = parseInt(document.getElementById('tenure').value);
+  var rateIn  = parseFloat(document.getElementById('rate').value);
+  var procFee = parseFloat(document.getElementById('procFee').value) || 0;
+  var gstRate = parseFloat(document.getElementById('gst').value) || 18;
 
   var mrp = isNaN(mrpRaw) ? 0 : mrpRaw;
 
-  // Need at least MRP or a manual EMI price
-  if (mrp <= 0 && (isNaN(emiPriceIn) || emiPriceIn <= 0)) {
-    showEmpty(); return;
+  // Auto-calculate and display EMI Price as soon as MRP is entered
+  var emiPriceEl = document.getElementById('emiPrice');
+  var emiFormulaEl = document.getElementById('emiFormula');
+  if (mrp > 0) {
+    var autoEmi = Math.max(mrp - disRaw, 0);
+    emiPriceEl.value = autoEmi;
+    emiFormulaEl.style.display = 'block';
+    emiFormulaEl.innerHTML = inr(mrp) + ' &minus; ' + inr(disRaw) + ' = <strong style="color:var(--green)">' + inr(autoEmi) + '</strong>';
+  } else {
+    emiPriceEl.value = '';
+    emiFormulaEl.style.display = 'none';
+    emiFormulaEl.innerHTML = '';
   }
 
+  // Need MRP to proceed
+  if (mrp <= 0) { showEmpty(); return; }
+
+  // Need tenure selected
+  if (isNaN(tenure) || tenure <= 0) { showEmpty(); return; }
+
   // Step 1: EMI Price = MRP - Discount
-  // e.g. 31490 - 3590 = 27900
-  var emiPrice;
-  if (!isNaN(emiPriceIn) && emiPriceIn > 0) {
-    emiPrice = emiPriceIn;
-  } else {
-    emiPrice = Math.max(mrp - disRaw, 0);
-  }
+  var emiPrice = Math.max(mrp - disRaw, 0);
   if (emiPrice <= 0) { showEmpty(); return; }
 
   // Step 2: Interest Rate (entered or reverse-engineered)

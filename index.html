@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>True No-Cost EMI Calculator | Reveal Hidden Charges</title>
+<meta name="description" content="Uncover hidden interest, GST, and processing fees on No-Cost EMI offers from Indian eCommerce platforms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:#f4f3ef; --bg-card:#fff; --bg-card2:#fafaf7; --bg-input:#eeeee8;
+  --border:#e0dfd6; --border-f:#111; --text:#0d0d0d; --text2:#5c5b52; --text3:#9c9b92;
+  --accent:#e8521a; --accent-bg:#fff0eb;
+  --green:#1a7a4a; --green-bg:#e8f5ee;
+  --amber:#b85c00; --amber-bg:#fff4e6;
+  --red:#c41a1a; --red-bg:#fef0f0;
+  --blue:#1a4a8a; --blue-bg:#eff4ff;
+  --r:16px; --r2:10px; --shadow:0 2px 12px rgba(0,0,0,.07); --tr:.2s ease;
+  --f-d:'Syne',sans-serif; --f-b:'DM Sans',sans-serif; --f-m:'DM Mono',monospace;
+}
+[data-theme="dark"] {
+  --bg:#0e0e0c; --bg-card:#181815; --bg-card2:#1e1e1a; --bg-input:#252521;
+  --border:#2e2e28; --border-f:#e0dfd6; --text:#f0efe8; --text2:#a8a79e; --text3:#5c5c52;
+  --accent:#ff6b35; --accent-bg:#2a1a10;
+  --green:#3ab56e; --green-bg:#0e2018;
+  --amber:#e8830a; --amber-bg:#201508;
+  --red:#f05050; --red-bg:#200e0e;
+  --blue:#5b8fe8; --blue-bg:#0e1824;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{font-family:var(--f-b);background:var(--bg);color:var(--text);min-height:100vh;transition:background var(--tr),color var(--tr);-webkit-font-smoothing:antialiased}
+
+.wrap{max-width:1060px;margin:0 auto;padding:24px 16px 80px}
+
+/* header */
+.hdr{display:flex;align-items:center;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid var(--border);margin-bottom:36px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-mark{width:38px;height:38px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center}
+.logo-mark svg{width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round}
+.logo-name{font-family:var(--f-d);font-size:1.05rem;font-weight:700;letter-spacing:-.02em}
+.logo-sub{font-size:.68rem;color:var(--text3);font-family:var(--f-m);letter-spacing:.05em}
+.theme-btn{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--border);background:var(--bg-card);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text2);transition:all var(--tr);font-size:.95rem}
+.theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* hero */
+.hero{text-align:center;margin-bottom:40px}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-family:var(--f-m);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-bg);border:1px solid var(--accent);padding:5px 13px;border-radius:100px;margin-bottom:16px;opacity:.9}
+.hero h1{font-family:var(--f-d);font-size:clamp(1.9rem,5vw,3.2rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:12px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:1rem;color:var(--text2);max-width:540px;margin:0 auto;line-height:1.65}
+
+/* grid */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.full{grid-column:1/-1}
+@media(max-width:720px){.full{grid-column:1}}
+
+/* card */
+.card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.card-title{font-family:var(--f-d);font-size:.95rem;font-weight:700;margin-bottom:20px;display:flex;align-items:center;gap:8px}
+.card-title .dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}
+
+/* form */
+.field{margin-bottom:16px}
+.lbl{display:flex;align-items:center;gap:6px;font-size:.78rem;font-weight:500;color:var(--text2);margin-bottom:6px}
+.tip{width:15px;height:15px;border-radius:50%;border:1px solid var(--text3);background:transparent;color:var(--text3);font-size:.62rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;position:relative;font-family:var(--f-m);font-weight:500;flex-shrink:0}
+.tip:hover{border-color:var(--accent);color:var(--accent)}
+.tip-pop{display:none;position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);background:var(--text);color:var(--bg);font-size:.7rem;font-family:var(--f-b);font-weight:400;line-height:1.5;padding:8px 11px;border-radius:8px;width:210px;z-index:200;pointer-events:none;text-align:left}
+.tip:hover .tip-pop{display:block}
+.inp-wrap{position:relative;display:flex;align-items:center}
+.pfx,.sfx{position:absolute;font-family:var(--f-m);font-size:.82rem;font-weight:500;color:var(--text3);pointer-events:none}
+.pfx{left:12px} .sfx{right:12px}
+input[type=number],select{width:100%;background:var(--bg-input);border:1.5px solid transparent;border-radius:var(--r2);padding:10px 12px;font-family:var(--f-m);font-size:.92rem;font-weight:500;color:var(--text);outline:none;transition:all var(--tr);-moz-appearance:textfield;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none}
+.has-pfx input{padding-left:26px} .has-sfx input{padding-right:34px}
+input:focus,select:focus{border-color:var(--border-f)}
+select{cursor:pointer;padding-right:32px}
+.sel-wrap{position:relative}
+.sel-wrap::after{content:'&#8595;';position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text3);pointer-events:none;font-size:.7rem}
+
+/* toggle */
+.toggle{display:flex;background:var(--bg-input);border-radius:var(--r2);padding:3px;gap:3px;margin-bottom:16px}
+.tog{flex:1;padding:8px;border:none;border-radius:7px;background:transparent;color:var(--text2);font-family:var(--f-b);font-size:.76rem;font-weight:500;cursor:pointer;transition:all var(--tr);text-align:center}
+.tog.on{background:var(--bg-card);color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+
+/* chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chip{padding:5px 11px;border-radius:100px;border:1.5px solid var(--border);background:transparent;color:var(--text2);font-size:.73rem;font-weight:500;cursor:pointer;transition:all var(--tr);font-family:var(--f-b)}
+.chip:hover,.chip.on{border-color:var(--accent);background:var(--accent-bg);color:var(--accent)}
+.divider{height:1px;background:var(--border);margin:6px 0 16px}
+
+/* callout */
+.callout{display:none;background:var(--green-bg);border:1px solid var(--green);border-radius:var(--r2);padding:11px 13px;font-size:.8rem;color:var(--green);margin-top:8px;line-height:1.5}
+.callout.on{display:block}
+
+/* empty */
+.empty{text-align:center;padding:52px 20px;color:var(--text3)}
+.empty-icon{font-size:2.8rem;margin-bottom:12px;opacity:.35}
+
+/* score */
+.score-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:26px;padding-bottom:22px;border-bottom:1px solid var(--border)}
+.score-badge{display:flex;align-items:center;gap:14px}
+.score-ring{position:relative;width:68px;height:68px;flex-shrink:0}
+.score-ring svg{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--border);stroke-width:6}
+.ring-fill{fill:none;stroke-width:6;stroke-linecap:round;transition:stroke-dasharray .7s cubic-bezier(.4,0,.2,1)}
+.score-num{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--f-d);font-size:1.1rem;font-weight:800}
+.score-title{font-family:var(--f-d);font-size:1.1rem;font-weight:700;letter-spacing:-.02em}
+.score-sub{font-size:.78rem;color:var(--text2);margin-top:3px}
+.verdict{padding:8px 16px;border-radius:100px;font-size:.75rem;font-weight:600;letter-spacing:.03em;font-family:var(--f-m);text-transform:uppercase}
+
+/* kpi */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:22px}
+.kpi{background:var(--bg-card2);border:1px solid var(--border);border-radius:var(--r2);padding:14px 16px}
+.kpi.hi{background:var(--accent-bg);border-color:var(--accent)}
+.kpi.hi .kpi-lbl{color:var(--accent)}
+.kpi-lbl{font-size:.68rem;color:var(--text3);font-weight:500;letter-spacing:.05em;text-transform:uppercase;font-family:var(--f-m);margin-bottom:7px}
+.kpi-val{font-family:var(--f-d);font-size:1.25rem;font-weight:700;letter-spacing:-.02em;transition:opacity .18s,transform .18s}
+.kpi-note{font-size:.7rem;color:var(--text3);margin-top:3px}
+.kpi-val.up{opacity:0;transform:translateY(-4px)}
+
+/* chart */
+.chart-wrap{display:grid;grid-template-columns:200px 1fr;gap:16px;margin-bottom:22px;align-items:center}
+@media(max-width:500px){.chart-wrap{grid-template-columns:1fr}}
+.legend{display:flex;flex-direction:column;gap:9px}
+.leg-item{display:flex;align-items:center;gap:9px;font-size:.8rem}
+.leg-dot{width:9px;height:9px;border-radius:3px;flex-shrink:0}
+.leg-lbl{color:var(--text2);flex:1}
+.leg-pct{font-family:var(--f-m);font-size:.75rem;color:var(--text3)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.86rem;margin-bottom:22px}
+.tbl thead th{text-align:left;font-family:var(--f-m);font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);padding:0 10px 10px;border-bottom:1px solid var(--border);font-weight:400}
+.tbl thead th:last-child{text-align:right}
+.tbl tbody tr{border-bottom:1px solid var(--border)}
+.tbl tbody tr:last-child{border-bottom:none}
+.tbl tbody tr:hover{background:var(--bg-card2)}
+.tbl td{padding:11px 10px;vertical-align:top}
+.tbl td:last-child{text-align:right;font-family:var(--f-m);font-weight:500;white-space:nowrap}
+.td-lbl{color:var(--text2)}
+.td-formula{font-size:.69rem;color:var(--text3);margin-top:3px;font-family:var(--f-m)}
+.badge{display:inline-block;font-family:var(--f-m);font-size:.63rem;padding:2px 6px;border-radius:4px;margin-left:5px;text-transform:uppercase;letter-spacing:.04em;vertical-align:middle}
+.t-total td{font-weight:700;color:var(--text);border-top:2px solid var(--border)!important;padding-top:13px}
+.t-total td:last-child{color:var(--accent);font-family:var(--f-d);font-size:.98rem}
+
+/* warnings */
+.warns{display:flex;flex-direction:column;gap:9px;margin-bottom:22px}
+.warn{display:flex;align-items:flex-start;gap:9px;padding:11px 13px;border-radius:var(--r2);font-size:.8rem;line-height:1.55}
+.warn.amber{background:var(--amber-bg);color:var(--amber)}
+.warn.red{background:var(--red-bg);color:var(--red)}
+.warn.blue{background:var(--blue-bg);color:var(--blue)}
+.warn-icon{font-size:.95rem;flex-shrink:0;margin-top:1px}
+
+/* buttons */
+.actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:10px 18px;border-radius:var(--r2);font-family:var(--f-b);font-size:.83rem;font-weight:600;cursor:pointer;border:1.5px solid transparent;transition:all var(--tr)}
+.btn-p{background:var(--accent);color:#fff;border-color:var(--accent)}
+.btn-p:hover{background:#c4411a;border-color:#c4411a;transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,82,26,.3)}
+.btn-s{background:transparent;color:var(--text);border-color:var(--border)}
+.btn-s:hover{border-color:var(--text);transform:translateY(-1px)}
+
+/* disclaimer */
+.disc{margin-top:36px;padding:18px 22px;background:var(--bg-card2);border:1px solid var(--border);border-radius:var(--r);font-size:.75rem;color:var(--text3);line-height:1.7}
+.disc-title{font-family:var(--f-m);font-size:.67rem;letter-spacing:.08em;text-transform:uppercase;margin-bottom:7px}
+
+/* toast */
+.toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:var(--bg);padding:11px 18px;border-radius:var(--r2);font-size:.83rem;font-weight:500;box-shadow:0 8px 30px rgba(0,0,0,.2);z-index:9999;transform:translateY(60px);opacity:0;transition:all .28s cubic-bezier(.4,0,.2,1)}
+.toast.on{transform:translateY(0);opacity:1}
+
+@media(max-width:480px){.wrap{padding:14px 12px 60px}.card{padding:18px 14px}.kpi-grid{grid-template-columns:1fr 1fr}.actions{flex-direction:column}.btn{justify-content:center}}
+@media print{.theme-btn,.actions,.hero-tag{display:none}body{background:#fff}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hdr">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+    </div>
+    <div>
+      <div class="logo-name">TrueEMI</div>
+      <div class="logo-sub">No-Cost EMI Decoder</div>
+    </div>
+  </div>
+  <button class="theme-btn" id="themeBtn">&#9728;</button>
+</header>
+
+<section class="hero">
+  <div class="hero-tag">&#128269; Reveal what banks don't tell you</div>
+  <h1>"No Cost EMI" is<br><span>never truly free.</span></h1>
+  <p class="hero-sub">Uncover hidden interest, GST, and processing fees buried inside every eCommerce No-Cost EMI offer. Know the real price before you buy.</p>
+</section>
+
+<div class="grid">
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Product &amp; Price Details</div>
+
+    <div class="lbl">Quick bank presets</div>
+    <div class="chips" id="chips">
+      <button class="chip on" data-rate="" data-proc="">Custom</button>
+      <button class="chip" data-rate="15" data-proc="199">HDFC</button>
+      <button class="chip" data-rate="16" data-proc="199">ICICI</button>
+      <button class="chip" data-rate="17" data-proc="249">SBI Card</button>
+      <button class="chip" data-rate="14" data-proc="149">Axis</button>
+      <button class="chip" data-rate="18" data-proc="299">Bajaj Fin</button>
+      <button class="chip" data-rate="13" data-proc="199">Kotak</button>
+    </div>
+    <div class="divider"></div>
+
+    <div class="field">
+      <div class="lbl">Original MRP (cash price)
+        <button class="tip">?<span class="tip-pop">Full product price before any discount. What you would pay in cash or UPI.</span></button>
+      </div>
+      <div class="inp-wrap has-pfx">
+        <span class="pfx">&#8377;</span>
+        <input type="number" id="mrp" placeholder="31490" min="0">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lbl">Discount shown by platform
+        <button class="tip">?<span class="tip-pop">On No-Cost EMI this discount secretly covers the bank's interest. It is not a real saving for you.</span></button>
+      </div>
+      <div class="inp-wrap has-pfx">
+        <span class="pfx">&#8377;</span>
+        <input type="number" id="discount" placeholder="3590" min="0">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lbl">EMI Price (auto = MRP &#8722; Discount)
+        <button class="tip">?<span class="tip-pop">The actual loan principal. Auto-calculated as MRP minus discount. Override if you know the exact amount.</span></button>
+      </div>
+      <div class="inp-wrap has-pfx">
+        <span class="pfx">&#8377;</span>
+        <input type="number" id="emiPrice" placeholder="Auto (27900)" min="0">
+      </div>
+    </div>
+
+    <div class="lbl">How is the interest structured?</div>
+    <div class="toggle" id="modeToggle">
+      <button class="tog on" data-val="hidden">Interest hidden in discount</button>
+      <button class="tog" data-val="included">Interest already in price</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>EMI &amp; Charges</div>
+
+    <div class="field">
+      <div class="lbl">EMI Tenure
+        <button class="tip">?<span class="tip-pop">Number of monthly instalments. Longer tenure means more hidden interest in the discount.</span></button>
+      </div>
+      <div class="sel-wrap">
+        <select id="tenure">
+          <option value="3">3 months</option>
+          <option value="6">6 months</option>
+          <option value="9" selected>9 months</option>
+          <option value="12">12 months</option>
+          <option value="18">18 months</option>
+          <option value="24">24 months</option>
+          <option value="36">36 months</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lbl">Annual Interest Rate (blank = auto-estimate)
+        <button class="tip">?<span class="tip-pop">The bank's flat interest rate per year. Leave blank to reverse-engineer it from your discount.</span></button>
+      </div>
+      <div class="inp-wrap has-sfx">
+        <input type="number" id="rate" placeholder="17" min="0" max="60" step="0.1">
+        <span class="sfx">%</span>
+      </div>
+      <div class="callout" id="rateCallout">
+        &#128269; <strong>Estimated rate: <span id="rateEst">--</span>% p.a.</strong><br>
+        Reverse-calculated from your discount and tenure.
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lbl">Processing Fee (one-time)
+        <button class="tip">?<span class="tip-pop">Bank's one-time EMI processing charge. Attracts 18% GST which you always pay.</span></button>
+      </div>
+      <div class="inp-wrap has-pfx">
+        <span class="pfx">&#8377;</span>
+        <input type="number" id="procFee" placeholder="299" min="0" value="299">
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="lbl">GST Rate on Interest &amp; Fees
+        <button class="tip">?<span class="tip-pop">GST on financial services in India is 18%. You always pay this even on zero-cost EMI.</span></button>
+      </div>
+      <div class="sel-wrap">
+        <select id="gst">
+          <option value="18" selected>18% (Standard)</option>
+          <option value="12">12%</option>
+          <option value="5">5%</option>
+          <option value="0">0%</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="btn btn-p" style="width:100%;justify-content:center;margin-top:8px" onclick="calc()">
+      &#128269; Reveal True Cost
+    </button>
+  </div>
+
+  <div class="card full" id="resultsCard">
+    <div class="empty" id="emptyState">
+      <div class="empty-icon">&#128274;</div>
+      <p>Enter product price and EMI details above to reveal hidden charges.</p>
+    </div>
+
+    <div id="results" style="display:none">
+
+      <div class="score-row">
+        <div class="score-badge">
+          <div class="score-ring">
+            <svg width="68" height="68" viewBox="0 0 68 68">
+              <circle class="ring-bg" cx="34" cy="34" r="29"/>
+              <circle class="ring-fill" id="ringFill" cx="34" cy="34" r="29" stroke="#e8521a" stroke-dasharray="0 182.2"/>
+            </svg>
+            <div class="score-num" id="scoreNum">--</div>
+          </div>
+          <div>
+            <div class="score-title">True No-Cost EMI Score&#8482;</div>
+            <div class="score-sub" id="scoreSub">Lower = worse deal for you</div>
+          </div>
+        </div>
+        <div class="verdict" id="verdictTag">--</div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi hi">
+          <div class="kpi-lbl">Actual Final Cost</div>
+          <div class="kpi-val" id="kTotal">--</div>
+          <div class="kpi-note">total you pay</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Real Monthly Cost</div>
+          <div class="kpi-val" id="kMonthly">--</div>
+          <div class="kpi-note">per month</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Extra Over EMI Price</div>
+          <div class="kpi-val" id="kExtra" style="color:var(--red)">--</div>
+          <div class="kpi-note">hidden charges total</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">Effective Annual Rate</div>
+          <div class="kpi-val" id="kEAR">--</div>
+          <div class="kpi-note">all-in annualised cost</div>
+        </div>
+      </div>
+
+      <div class="chart-wrap">
+        <canvas id="donut" width="200" height="200"></canvas>
+        <div class="legend" id="legend"></div>
+      </div>
+
+      <table class="tbl">
+        <thead><tr><th>Component</th><th>Amount</th></tr></thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+
+      <div class="warns" id="warns"></div>
+
+      <div class="actions">
+        <button class="btn btn-p" onclick="exportPDF()">&#128196; Export PDF</button>
+        <button class="btn btn-s" onclick="copyResults()">&#128203; Copy Summary</button>
+        <button class="btn btn-s" onclick="resetForm()">&#8634; Reset</button>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<div class="disc">
+  <div class="disc-title">&#9888; Indian Banking Disclaimer</div>
+  Educational tool only. Results use flat-rate interest approximations and may differ from actual bank amortisation schedules.
+  GST on financial services is governed by IGST Act 2017. Rates and fees vary by bank, card, and offer.
+  Always verify with your bank. No data is stored — all calculations run locally in your browser.
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ============================================================
+// THEME
+// ============================================================
+var isDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+function applyTheme() {
+  document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+  document.getElementById('themeBtn').innerHTML = isDark ? '&#9728;' : '&#9790;';
+}
+document.getElementById('themeBtn').onclick = function() { isDark = !isDark; applyTheme(); };
+applyTheme();
+
+// ============================================================
+// STATE
+// ============================================================
+var interestMode = 'hidden';
+
+// ============================================================
+// BANK CHIPS
+// ============================================================
+var chips = document.querySelectorAll('.chip');
+chips.forEach(function(chip) {
+  chip.addEventListener('click', function() {
+    chips.forEach(function(c) { c.classList.remove('on'); });
+    chip.classList.add('on');
+    var r = chip.dataset.rate, p = chip.dataset.proc;
+    document.getElementById('rate').value = r ? r : '';
+    if (p) document.getElementById('procFee').value = p;
+    calc();
+  });
+});
+
+// ============================================================
+// MODE TOGGLE
+// ============================================================
+var togs = document.querySelectorAll('.tog');
+togs.forEach(function(tog) {
+  tog.addEventListener('click', function() {
+    togs.forEach(function(t) { t.classList.remove('on'); });
+    tog.classList.add('on');
+    interestMode = tog.dataset.val;
+    calc();
+  });
+});
+
+// ============================================================
+// LIVE INPUTS
+// ============================================================
+['mrp','discount','emiPrice','tenure','rate','procFee','gst'].forEach(function(id) {
+  document.getElementById(id).addEventListener('input', calc);
+});
+
+// ============================================================
+// HELPERS
+// ============================================================
+function inr(n) {
+  if (isNaN(n) || n === null || n === undefined) return '--';
+  return '\u20b9' + Math.abs(n).toLocaleString('en-IN', {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  });
+}
+function pct(n, d) {
+  if (d === undefined) d = 2;
+  if (isNaN(n)) return '--';
+  return n.toFixed(d) + '%';
+}
+function animVal(id, txt) {
+  var el = document.getElementById(id);
+  el.classList.add('up');
+  setTimeout(function() { el.textContent = txt; el.classList.remove('up'); }, 170);
+}
+
+// ============================================================
+// CORE CALCULATION ENGINE
+//
+// Verified formula (matches screenshot exactly):
+//
+//   MRP           = 31490
+//   Discount      = 3590
+//   EMI Price     = 31490 - 3590 = 27900      (loan principal)
+//
+//   Interest      = 27900 x 0.17 x (9/12)
+//                 = 27900 x 0.17 x 0.75
+//                 = 3557.25
+//
+//   GST on Int.   = 3557.25 x 0.18 = 640.31
+//   GST on Proc   = 299 x 0.18 = 53.82
+//
+//   Actual Total  = 27900 + 299 + 53.82 + 640.31 = 28893.13
+//   Extra         = 28893.13 - 27900 = 993.13
+//   Monthly       = 28893.13 / 9 = 3210.35
+//
+// In "hidden" mode (standard No-Cost EMI):
+//   seller pays interest principal; YOU pay:
+//   EMI Price + Proc Fee + GST on Proc + GST on Interest
+//
+// In "included" mode (interest NOT subsidised):
+//   YOU pay everything including interest principal
+// ============================================================
+function calc() {
+  var mrpRaw     = parseFloat(document.getElementById('mrp').value);
+  var disRaw     = parseFloat(document.getElementById('discount').value) || 0;
+  var emiPriceIn = parseFloat(document.getElementById('emiPrice').value);
+  var tenure     = parseInt(document.getElementById('tenure').value) || 9;
+  var rateIn     = parseFloat(document.getElementById('rate').value);
+  var procFee    = parseFloat(document.getElementById('procFee').value) || 0;
+  var gstRate    = parseFloat(document.getElementById('gst').value) || 18;
+
+  var mrp = isNaN(mrpRaw) ? 0 : mrpRaw;
+
+  // Need at least MRP or a manual EMI price
+  if (mrp <= 0 && (isNaN(emiPriceIn) || emiPriceIn <= 0)) {
+    showEmpty(); return;
+  }
+
+  // Step 1: EMI Price = MRP - Discount
+  // e.g. 31490 - 3590 = 27900
+  var emiPrice;
+  if (!isNaN(emiPriceIn) && emiPriceIn > 0) {
+    emiPrice = emiPriceIn;
+  } else {
+    emiPrice = Math.max(mrp - disRaw, 0);
+  }
+  if (emiPrice <= 0) { showEmpty(); return; }
+
+  // Step 2: Interest Rate (entered or reverse-engineered)
+  var annualRate, estimated = false;
+  var callout = document.getElementById('rateCallout');
+
+  if (!isNaN(rateIn) && rateIn > 0) {
+    annualRate = rateIn;
+    callout.classList.remove('on');
+  } else {
+    // Reverse-engineer: discount = emiPrice x rate x (tenure/12)
+    // => rate = (discount / emiPrice) x (12 / tenure) x 100
+    if (disRaw > 0 && tenure > 0) {
+      annualRate = (disRaw / emiPrice) * (12 / tenure) * 100;
+      estimated = true;
+      callout.classList.add('on');
+      document.getElementById('rateEst').textContent = annualRate.toFixed(1);
+    } else {
+      annualRate = 0;
+      callout.classList.remove('on');
+    }
+  }
+
+  // Step 3: Hidden Interest (flat rate)
+  // 27900 x 0.17 x (9/12) = 3557.25
+  var interest = emiPrice * (annualRate / 100) * (tenure / 12);
+
+  // Step 4: GST on Interest
+  // 3557.25 x 0.18 = 640.31
+  var gstInt = interest * (gstRate / 100);
+
+  // Step 5: GST on Processing Fee
+  // 299 x 0.18 = 53.82
+  var gstProc = procFee * (gstRate / 100);
+
+  // Step 6: Actual Total
+  // "hidden": seller covers interest; you pay EMI Price + Proc + GST on Proc + GST on Int
+  // = 27900 + 299 + 53.82 + 640.31 = 28893.13
+  var actualTotal;
+  if (interestMode === 'hidden') {
+    actualTotal = emiPrice + procFee + gstProc + gstInt;
+  } else {
+    actualTotal = emiPrice + interest + gstInt + procFee + gstProc;
+  }
+
+  // Step 7: Extra over EMI Price
+  // 28893.13 - 27900 = 993.13
+  var extraVsEmi = actualTotal - emiPrice;
+
+  // Step 8: Extra vs MRP
+  var extraVsMrp = mrp > 0 ? actualTotal - mrp : null;
+
+  // Step 9: Real monthly cost
+  // 28893.13 / 9 = 3210.35
+  var monthly = actualTotal / tenure;
+
+  // Step 10: Effective annualised rate
+  var ear = emiPrice > 0 ? (extraVsEmi / emiPrice) * (12 / tenure) * 100 : 0;
+
+  // Step 11: Score (0-100)
+  var xpct = (extraVsEmi / emiPrice) * 100;
+  var score = Math.max(0, Math.min(100, Math.round(100 - xpct * 10)));
+
+  // Step 12: Verdict
+  var verdict, vColor;
+  if (score >= 70)      { verdict = 'Acceptable Deal';      vColor = 'var(--green)'; }
+  else if (score >= 40) { verdict = 'Moderate Hidden Cost'; vColor = 'var(--amber)'; }
+  else                  { verdict = 'High Hidden Cost';     vColor = 'var(--red)'; }
+
+  // ===========================================================
+  // RENDER
+  // ===========================================================
+  showResults();
+
+  // Score ring + label
+  document.getElementById('scoreNum').textContent = score;
+  setRing(score);
+  document.getElementById('scoreSub').textContent = estimated
+    ? 'Rate estimated: ' + annualRate.toFixed(1) + '% p.a.'
+    : 'At ' + annualRate.toFixed(1) + '% p.a. flat rate';
+
+  var vTag = document.getElementById('verdictTag');
+  var icon = score >= 70 ? '\u2713 ' : score >= 40 ? '\u26a0 ' : '\u2717 ';
+  vTag.textContent = icon + verdict;
+  vTag.style.cssText = [
+    'color:' + vColor,
+    'background:' + vColor + '22',
+    'border:1px solid ' + vColor + '44',
+    'padding:8px 16px',
+    'border-radius:100px',
+    'font-size:.75rem',
+    'font-weight:600',
+    'letter-spacing:.03em',
+    'font-family:var(--f-m)',
+    'text-transform:uppercase'
+  ].join(';');
+
+  // KPIs
+  animVal('kTotal',   inr(actualTotal));
+  animVal('kMonthly', inr(monthly));
+  animVal('kExtra',   '+' + inr(extraVsEmi));
+  animVal('kEAR',     pct(ear, 1));
+
+  // ---- BREAKDOWN TABLE ----
+  // Order matches screenshot: EMI Price | Proc Fee | GST on Proc | GST on Int | Total
+  var tbody = document.getElementById('tableBody');
+  var rStr = annualRate.toFixed(1);
+  var fInt  = inr(emiPrice) + ' \u00d7 ' + (annualRate/100).toFixed(2) + ' \u00d7 ' + tenure + '/12';
+  var fGstI = inr(interest) + ' \u00d7 ' + gstRate + '%';
+  var fGstP = inr(procFee) + ' \u00d7 ' + gstRate + '%';
+
+  var intColor = interestMode === 'hidden' ? 'var(--text3)' : 'var(--red)';
+  var intStrike = interestMode === 'hidden' ? 'text-decoration:line-through;' : '';
+  var sellerBadge = interestMode === 'hidden'
+    ? '<span class="badge" style="background:var(--green-bg);color:var(--green)">paid by seller</span>'
+    : '';
+
+  var html = '';
+
+  // Row 1: EMI Price
+  html += '<tr>';
+  html += '<td class="td-lbl">EMI Price (loan principal)</td>';
+  html += '<td>' + inr(emiPrice) + '</td>';
+  html += '</tr>';
+
+  // Row 2: Hidden Interest (shown for transparency)
+  html += '<tr>';
+  html += '<td class="td-lbl">Hidden Interest';
+  html += '<span class="badge" style="background:var(--red-bg);color:var(--red)">' + rStr + '% flat</span>';
+  html += sellerBadge;
+  html += '<div class="td-formula">' + fInt + ' = ' + inr(interest) + '</div>';
+  html += '</td>';
+  html += '<td style="color:' + intColor + ';' + intStrike + '">' + inr(interest) + '</td>';
+  html += '</tr>';
+
+  // Row 3: Processing Fee
+  html += '<tr>';
+  html += '<td class="td-lbl">Processing Fee</td>';
+  html += '<td>' + inr(procFee) + '</td>';
+  html += '</tr>';
+
+  // Row 4: GST on Processing Fee
+  html += '<tr>';
+  html += '<td class="td-lbl">GST on Processing Fee';
+  html += '<span class="badge" style="background:var(--amber-bg);color:var(--amber)">' + gstRate + '%</span>';
+  html += '<div class="td-formula">' + fGstP + ' = ' + inr(gstProc) + '</div>';
+  html += '</td>';
+  html += '<td style="color:var(--amber)">' + inr(gstProc) + '</td>';
+  html += '</tr>';
+
+  // Row 5: GST on EMI Interest (you ALWAYS pay this)
+  html += '<tr>';
+  html += '<td class="td-lbl">GST on EMI Interest';
+  html += '<span class="badge" style="background:var(--amber-bg);color:var(--amber)">' + gstRate + '%</span>';
+  html += '<div class="td-formula">' + fGstI + ' = ' + inr(gstInt) + '</div>';
+  html += '</td>';
+  html += '<td style="color:var(--amber)">' + inr(gstInt) + '</td>';
+  html += '</tr>';
+
+  // Total row
+  html += '<tr class="t-total">';
+  html += '<td>Actual Final Cost</td>';
+  html += '<td>' + inr(actualTotal) + '</td>';
+  html += '</tr>';
+
+  // Monthly row
+  html += '<tr>';
+  html += '<td class="td-lbl" style="color:var(--text2)">Real Monthly Cost (' + tenure + ' months)<div class="td-formula">' + inr(actualTotal) + ' / ' + tenure + '</div></td>';
+  html += '<td style="font-family:var(--f-m);font-weight:600">' + inr(monthly) + '</td>';
+  html += '</tr>';
+
+  // Extra row
+  var mrpNote = '';
+  if (mrp > 0 && extraVsMrp !== null) {
+    mrpNote = '<div class="td-formula">vs MRP ' + inr(mrp) + ': ' + (extraVsMrp > 0 ? '+' + inr(extraVsMrp) + ' more' : inr(0) + ' same') + '</div>';
+  }
+  html += '<tr>';
+  html += '<td class="td-lbl" style="color:var(--text2)">Your real extra cost over ' + inr(emiPrice) + mrpNote + '</td>';
+  html += '<td style="color:var(--red);font-family:var(--f-m);font-weight:700;font-size:1.05rem">+' + inr(extraVsEmi) + '</td>';
+  html += '</tr>';
+
+  tbody.innerHTML = html;
+
+  // ---- DONUT CHART ----
+  var segs = [{ label: 'EMI Price', value: emiPrice, color: '#5b8fe8' }];
+  if (interestMode === 'included' && interest > 0) {
+    segs.push({ label: 'Hidden Interest', value: interest, color: '#e8521a' });
+  }
+  if (gstInt > 0) segs.push({ label: 'GST on Interest', value: gstInt, color: '#e88a1a' });
+  if (procFee + gstProc > 0) segs.push({ label: 'Proc Fee + GST', value: procFee + gstProc, color: '#c41a1a' });
+  drawDonut(segs);
+
+  var totChart = segs.reduce(function(s, d) { return s + d.value; }, 0);
+  document.getElementById('legend').innerHTML = segs.map(function(d) {
+    return '<div class="leg-item">' +
+      '<span class="leg-dot" style="background:' + d.color + '"></span>' +
+      '<span class="leg-lbl">' + d.label + '</span>' +
+      '<span class="leg-pct">' + ((d.value / totChart) * 100).toFixed(1) + '%</span>' +
+      '</div>';
+  }).join('');
+
+  // ---- WARNINGS ----
+  var w = '';
+  w += warn('amber', '&#9888;&#65039;',
+    '<strong>"No Cost EMI" is not truly zero-cost.</strong> The bank interest is subsidised by the seller, but GST on that interest and all processing fees remain your liability.');
+  if (gstInt > 0) {
+    w += warn('red', '&#128204;',
+      '<strong>GST on interest (' + inr(gstInt) + ') is always payable by you</strong> &#8212; even on "zero-cost" offers. This cannot be waived.');
+  }
+  if (procFee > 0) {
+    w += warn('red', '&#128179;',
+      '<strong>Processing fee of ' + inr(procFee + gstProc) + '</strong> (incl. GST) is non-refundable and always adds to your actual cost.');
+  }
+  if (estimated) {
+    w += warn('blue', '&#128269;',
+      '<strong>Interest rate auto-estimated at ' + annualRate.toFixed(1) + '% p.a.</strong> from your discount and tenure. Enter the actual bank rate for precise results.');
+  }
+  if (ear > 20) {
+    w += warn('red', '&#128680;',
+      '<strong>Effective annual cost: ' + pct(ear, 1) + '</strong> &#8212; very high. A cash or UPI purchase may be significantly cheaper.');
+  }
+  document.getElementById('warns').innerHTML = w;
+
+  // Store for export/copy
+  window._r = {
+    mrp: mrp, discount: disRaw, emiPrice: emiPrice, tenure: tenure,
+    annualRate: annualRate, estimated: estimated,
+    interest: interest, gstInt: gstInt, procFee: procFee, gstProc: gstProc,
+    actualTotal: actualTotal, monthly: monthly,
+    extraVsEmi: extraVsEmi, extraVsMrp: extraVsMrp,
+    ear: ear, score: score, verdict: verdict, gstRate: gstRate
+  };
+}
+
+function warn(type, icon, html) {
+  return '<div class="warn ' + type + '"><span class="warn-icon">' + icon + '</span><span>' + html + '</span></div>';
+}
+
+// ============================================================
+// SHOW / HIDE
+// ============================================================
+function showResults() {
+  document.getElementById('emptyState').style.display = 'none';
+  document.getElementById('results').style.display = 'block';
+}
+function showEmpty() {
+  document.getElementById('emptyState').style.display = 'block';
+  document.getElementById('results').style.display = 'none';
+  document.getElementById('rateCallout').classList.remove('on');
+}
+
+// ============================================================
+// DONUT CHART
+// ============================================================
+function drawDonut(segs) {
+  var cv = document.getElementById('donut');
+  var ctx = cv.getContext('2d');
+  var W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  var tot = segs.reduce(function(s, d) { return s + d.value; }, 0);
+  if (tot <= 0) return;
+  var cx = W / 2, cy = H / 2;
+  var outerR = Math.min(W, H) / 2 - 8;
+  var innerR = outerR * 0.56;
+  var a = -Math.PI / 2;
+  segs.forEach(function(seg) {
+    var da = (seg.value / tot) * 2 * Math.PI;
+    ctx.beginPath(); ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, outerR, a, a + da);
+    ctx.closePath();
+    ctx.fillStyle = seg.color; ctx.fill();
+    a += da;
+  });
+  ctx.beginPath();
+  ctx.arc(cx, cy, innerR, 0, 2 * Math.PI);
+  ctx.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--bg-card').trim() || '#fff');
+  ctx.fill();
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--text').trim() || '#000');
+  ctx.font = "bold 12px 'DM Mono',monospace";
+  ctx.fillText('Cost', cx, cy - 7);
+  ctx.font = "10px 'DM Mono',monospace";
+  ctx.fillStyle = (getComputedStyle(document.documentElement).getPropertyValue('--text3').trim() || '#999');
+  ctx.fillText('Split', cx, cy + 8);
+}
+
+// ============================================================
+// SCORE RING
+// ============================================================
+function setRing(score) {
+  var c = 2 * Math.PI * 29;
+  var fill = (score / 100) * c;
+  var ring = document.getElementById('ringFill');
+  ring.style.strokeDasharray = fill + ' ' + (c - fill);
+  var col = score >= 70 ? '#1a7a4a' : score >= 40 ? '#b85c00' : '#c41a1a';
+  ring.style.stroke = col;
+  document.getElementById('scoreNum').style.color = col;
+}
+
+// ============================================================
+// COPY RESULTS
+// ============================================================
+function copyResults() {
+  var r = window._r; if (!r) return;
+  var lines = [
+    'TrueEMI - No-Cost EMI Analysis',
+    '====================================',
+    'MRP (Cash Price):       ' + inr(r.mrp),
+    'EMI Price (Principal):  ' + inr(r.emiPrice),
+    'Discount:               ' + inr(r.discount),
+    'Tenure:                 ' + r.tenure + ' months',
+    'Annual Rate:            ' + r.annualRate.toFixed(1) + '%' + (r.estimated ? ' (estimated)' : ''),
+    '',
+    'Hidden Interest:        ' + inr(r.interest),
+    'GST on Interest:        ' + inr(r.gstInt),
+    'Processing Fee:         ' + inr(r.procFee),
+    'GST on Proc Fee:        ' + inr(r.gstProc),
+    '',
+    'Actual Final Cost:      ' + inr(r.actualTotal),
+    'Real Monthly Cost:      ' + inr(r.monthly),
+    'Extra over EMI Price:   +' + inr(r.extraVsEmi),
+    r.mrp > 0 ? 'Extra over MRP:         ' + (r.extraVsMrp > 0 ? '+' + inr(r.extraVsMrp) : inr(0)) : null,
+    'Effective Annual Rate:  ' + pct(r.ear, 1),
+    '',
+    'True No-Cost EMI Score: ' + r.score + '/100 - ' + r.verdict,
+    'Generated by TrueEMI Calculator'
+  ].filter(function(l) { return l !== null; }).join('\n');
+  navigator.clipboard.writeText(lines).then(function() { toast('Copied to clipboard!'); });
+}
+
+// ============================================================
+// EXPORT PDF
+// ============================================================
+function exportPDF() {
+  toast('Opening print dialog...');
+  setTimeout(function() { window.print(); }, 300);
+}
+
+// ============================================================
+// RESET
+// ============================================================
+function resetForm() {
+  ['mrp','discount','emiPrice','rate'].forEach(function(id) {
+    document.getElementById(id).value = '';
+  });
+  document.getElementById('procFee').value = '299';
+  document.getElementById('tenure').value = '9';
+  document.getElementById('gst').value = '18';
+  chips.forEach(function(c, i) { c.classList.toggle('on', i === 0); });
+  interestMode = 'hidden';
+  togs.forEach(function(t, i) { t.classList.toggle('on', i === 0); });
+  showEmpty();
+  toast('Calculator reset');
+}
+
+// ============================================================
+// TOAST
+// ============================================================
+function toast(msg) {
+  var el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('on');
+  setTimeout(function() { el.classList.remove('on'); }, 2600);
+}
+
+// ============================================================
+// INIT - pre-loaded with your example values
+// ============================================================
+document.getElementById('mrp').value      = 31490;
+document.getElementById('discount').value = 3590;
+document.getElementById('rate').value     = 17;
+document.getElementById('procFee').value  = 299;
+calc();
+</script>
+</body>
+</html>

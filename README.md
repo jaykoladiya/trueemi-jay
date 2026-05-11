@@ -11,7 +11,7 @@ A browser-based financial tool that reveals the real cost of
 - Export PDF, copy results
 
 ## Live Demo
-https://true-emi-calculator.pages.dev
+https://trueemi-jay.pages.dev/
 
 ## Built with
 Pure HTML, CSS, JavaScript — no libraries, no backend
